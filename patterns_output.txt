@@ -1,0 +1,6 @@
+101 pattern1 src/pat/pattern1.pat 0
+102 pattern2 src/pat/pattern2.pat 1
+103 pattern3 src/pat/pattern3.pat 0
+10 dummy1 src/pat/Dummy1.pat 0
+11 dummy2 src/pat/Dummy2.pat 1
+12 dummy3 src/pat/Dummy3.pat 0

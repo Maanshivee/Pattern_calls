@@ -1,0 +1,4 @@
+1 test1 src/test1.pat 1
+2 test2 src/test2.pat 0
+3 test3 src/test3.pat 1
+4 test4 src/test4.pat 0
