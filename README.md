@@ -47,7 +47,7 @@ Run the program from the command line by the following command:
 
 This will execute all the unit tests and display the results. It also creates test_input.txt and test_output.txt files for testing purposes
 
-Questions
+# Questions
 
 1) What are the benefits of your design?
     - Simple, readable code
@@ -68,10 +68,12 @@ Questions
     - Improve unit tests
 
 3) What assumptions did you make and what trade-offs did you consider? 
-    Assumptions:
+
+   Assumptions:
     - Data fits in memory
     - File format is simple
     - Tuples do not change after initialization 
+    
     Trade-offs:
     - Avoided advanced patterns
     - Text file format is easy, but less robust
@@ -83,5 +85,6 @@ Questions
     - getSkipped: O(n) — requires full iteration to filter by called status
     - getCalled: O(n) — requires full iteration to filter by called status
 
-5) Which part took the most time and why? 
-    Designing the structure of the PatternStore class and SearchUI interface took the most time because I had to think about how to organize data, how to support file read and write, different user inputs and how to keep the code clean and simple without complicating it. The coding itself was straightforward once the structure was clear.
+7) Which part took the most time and why? 
+
+   Designing the structure of the PatternStore class and SearchUI interface took the most time because I had to think about how to organize data, how to support file read and write, different user inputs and how to keep the code clean and simple without complicating it. The coding itself was straightforward once the structure was clear.
