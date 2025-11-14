@@ -7,6 +7,8 @@
 #include <climits>
 #include <sstream>
 #include <string>
+#include <unordered_map>
+#include <tuple>
 
 void prepareTestFile() {
     std::ofstream out("test_input.txt");
@@ -105,14 +107,22 @@ void test_save_to_file() {
     int id;
     std::string name, path;
     bool flag;
+    
+    // Read all entries and verify them (order may vary)
+    std::unordered_map<int, std::tuple<std::string, std::string, bool>> read_data;
+    while (in >> id >> name >> path >> flag) {
+        read_data[id] = std::make_tuple(name, path, flag);
+    }
 
-    in >> id >> name >> path >> flag;
-    assert(id == 1);
-    assert(name == "SaveTest1");
+    // Verify entry 1
+    assert(read_data.count(1) > 0);
+    assert(std::get<0>(read_data[1]) == "SaveTest1");
+    assert(std::get<2>(read_data[1]) == true);
 
-    in >> id >> name >> path >> flag;
-    assert(id == 2);
-    assert(flag == false);
+    // Verify entry 2
+    assert(read_data.count(2) > 0);
+    assert(std::get<0>(read_data[2]) == "SaveTest2");
+    assert(std::get<2>(read_data[2]) == false);
 
     // Clean up the test output file
     std::remove("test_output.txt");

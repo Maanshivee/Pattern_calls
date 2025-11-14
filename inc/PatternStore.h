@@ -1,15 +1,18 @@
 #pragma once
 
 #include "PatternCall.h"
-#include <vector>
+#include <map>
 #include <string>
+#include <unordered_map>
 
 /**
  * Stores a collection of PatternCall objects and provides query functions.
  */
 class PatternStore {
 private:
-    std::vector<PatternCall> patterns;
+    std::map<int, PatternCall> patternId;                       // id -> PatternCall
+    std::unordered_multimap<std::string, int> nameIndex;        // name -> id
+    std::unordered_multimap<std::string, int> pathIndex;        // path -> id
 
 public:
     // Returns true if the file was successfully opened and parsed, false otherwise.
