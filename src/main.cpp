@@ -29,6 +29,7 @@ int main() {
         } else {
             // User provided another filename; try loading it
             if (!store.loadFromFile(retry)) {
+                store.loadFromFile("patterns_input.txt");
                 std::cout << "File '" << retry << "' not found; continuing with default file patterns_input.txt" << std::endl;
             }
         }
